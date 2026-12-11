@@ -22,41 +22,68 @@ pytest
 
 ---
 
-## 第 1 步：确认 Git 身份
+## 第 1 步：确认 Git 可用（本机已处理，附排错方法）
 
-```bash
-git config --global user.name "你的名字"
-git config --global user.email "你的GitHub注册邮箱"
+> **本机状态：已安装并配置完成，这一节不用再做，直接跳到第 3 步。**
+> - Git 位置：`D:\tools\PortableGit`（已加入用户 PATH）
+> - 身份：`huanglinfei151` / `huanglinfei151@users.noreply.github.com`
+> - 仓库已 `git init`、分支已是 `main`、首次提交已完成（41 个文件）
+
+如果你在**新终端**里仍然看到 `无法将"git"项识别为 cmdlet…`，按下面任一条处理：
+
+**① 重开终端**（最常见原因）
+改 PATH 后，已经打开的 PowerShell / cmd / PyCharm 都不会自动读到新值。关掉重开即可。
+
+**② 手工确认 PATH 里有没有**
+```powershell
+[Environment]::GetEnvironmentVariable('Path','User')
+```
+应该能看到 `D:\tools\PortableGit\cmd` 结尾。
+
+**③ 临时救急**（不想重开终端时）
+```powershell
+$env:Path += ';D:\tools\PortableGit\cmd'
+git --version
 ```
 
-`user.email` 必须和你 GitHub 账号的邮箱一致，否则提交记录不会关联到你的头像。
+**④ 想换成官方安装版**
+```powershell
+winget install --id Git.Git -e --source winget
+```
+> 本机实测：winget 能搜到包但 `install` 静默失败（需要 UAC 提权，非交互模式下会被拦）。
+> 如果要用官方版，请**手动**从 <https://git-scm.com/download/win> 下载安装，安装时选
+> "Git from the command line and also from 3rd-party software"。
 
-检查：
+### 身份校验（本机已配好，仅作确认）
 
 ```bash
-git config --global --list
+git config --global user.name
+git config --global user.email
+```
+
+`user.email` 用 `xxx@users.noreply.github.com` 这种形式是 GitHub 官方的隐私邮箱，
+只要前缀和你的 GitHub 用户名一致，提交就能正确关联到头像。
+**如果你的 GitHub 用户名不是 `huanglinfei151`，改成你自己的再重做一次提交：**
+
+```bash
+git config --global user.email "你的GitHub用户名@users.noreply.github.com"
+cd D:/wbproject/gaoqian/qa-automation-kit
+git commit --amend --reset-author --no-edit
 ```
 
 ---
 
-## 第 2 步：初始化本地仓库并首次提交
+## 第 2 步：本地仓库状态（已完成，仅作确认）
 
 ```bash
-cd qa-automation-kit
-
-git init
-git add .
-git commit -m "feat: 初始化自动化测试框架（接口 + UI + Allure + CI）"
-```
-
-提交前确认**没有把不该传的东西加进去**：
-
-```bash
-git status
+cd D:/wbproject/gaoqian/qa-automation-kit
+git log --oneline -1     # 应看到 00adb17 feat: 初始化自动化测试框架…
+git status -sb           # 应看到 ## main，且没有未跟踪文件
+git ls-files | wc -l     # 应为 41
 ```
 
 应该看不到 `.venv/`、`reports/allure-results/`、`.env`（`.gitignore` 已拦掉）。
-如果看到了，说明 `.gitignore` 没生效，执行：
+如果误入库，执行：
 
 ```bash
 git rm -r --cached .venv reports
@@ -213,6 +240,7 @@ push 之后 CI 自动重跑，报告自动更新。提交信息建议遵循：
 
 | 报错 | 原因 | 解决 |
 |---|---|---|
+| `无法将"git"项识别为 cmdlet…` | 系统 PATH 里没有 git，或改完 PATH 没重开终端 | 关掉终端重开；临时救急 `$env:Path += ';D:\tools\PortableGit\cmd'` |
 | `remote: Repository not found` | 仓库名/用户名写错，或 Token 没 `repo` 权限 | 核对 `git remote -v`；重新生成带 `repo` 的 Token |
 | `Authentication failed` | 密码处填了账号密码 | 必须用 Token |
 | `Updates were rejected... fetch first` | 建仓库时勾了 README，产生了初始提交 | `git pull --rebase origin main` 后再 push |
