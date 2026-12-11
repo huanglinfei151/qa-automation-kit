@@ -1,0 +1,3 @@
+status: 200
+耗时: 2 ms
+body: {"status": "ok", "service": "mock-qa-server", "total_users": 25}
