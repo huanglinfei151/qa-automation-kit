@@ -1,0 +1,4 @@
+POST http://127.0.0.1:36963/api/users
+params: None
+payload: {'name': '角色错误用户', 'email': 'auto.b24741bd@example.com', 'role': 'superuser'}
+token: 已携带

@@ -1,0 +1,4 @@
+POST http://127.0.0.1:36963/api/users
+params: None
+payload: {'name': 'CRUD 用户', 'email': 'crud.e7da104b@example.com', 'role': 'tester'}
+token: 已携带

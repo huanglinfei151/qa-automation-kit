@@ -1,0 +1,4 @@
+POST http://127.0.0.1:36963/api/auth/login
+params: None
+payload: {'username': 'qa.admin', 'password': 'wrong-password'}
+token: 无
