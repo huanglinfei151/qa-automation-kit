@@ -1,0 +1,33 @@
+meta:
+  feature: 登录页
+  page: /login.html
+  owner: QA
+  note: 驱动 tests/ui/test_login_ui.py
+
+cases:
+  - id: UILOGIN-001
+    title: 正确账号密码，跳转到用户列表页
+    username: qa.admin
+    password: Passw0rd!
+    expect: redirect
+
+  - id: UILOGIN-002
+    title: 密码错误，展示"用户名或密码错误"
+    username: qa.admin
+    password: wrong-password
+    expect: error
+    expect_message: 用户名或密码错误
+
+  - id: UILOGIN-003
+    title: 用户名为空，前端拦截并提示
+    username: ""
+    password: Passw0rd!
+    expect: error
+    expect_message: 用户名和密码不能为空
+
+  - id: UILOGIN-004
+    title: 密码为空，前端拦截并提示
+    username: qa.admin
+    password: ""
+    expect: error
+    expect_message: 用户名和密码不能为空

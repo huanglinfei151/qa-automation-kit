@@ -1,0 +1,6 @@
+# 该目录存放测试产物，内容不入库。
+# 由 conftest.py 自动创建下列子目录：
+#   allure-results/   Allure 原始结果（allure serve 的输入）
+#   allure-report/    Allure 静态报告（allure generate 的输出）
+#   logs/             run.log
+#   pytest-report.html

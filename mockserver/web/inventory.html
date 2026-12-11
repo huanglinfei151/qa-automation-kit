@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Demo · 用户列表</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 24px; font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #f5f6f8; color: #1f2328;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { font-size: 17px; font-weight: 600; margin: 0; }
+  .who { font-size: 13px; color: #6b7280; }
+  .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  input[type="search"] {
+    flex: 1; min-width: 200px; padding: 8px 11px; font-size: 14px;
+    border: 1px solid #d0d7de; border-radius: 8px; outline: none;
+  }
+  input[type="search"]:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  button {
+    padding: 8px 13px; font-size: 13px; border: 1px solid #d0d7de; background: #fff;
+    border-radius: 8px; cursor: pointer; color: #1f2328;
+  }
+  button:hover:not(:disabled) { background: #f3f4f6; }
+  button:disabled { color: #9ca3af; cursor: not-allowed; background: #fafafa; }
+  .panel { background: #fff; border: 1px solid #e3e5e8; border-radius: 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left; padding: 10px 14px; background: #fafbfc; color: #57606a;
+    font-weight: 500; border-bottom: 1px solid #e3e5e8;
+  }
+  tbody td { padding: 10px 14px; border-bottom: 1px solid #f0f1f3; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafbfc; }
+  .footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; font-size: 13px; color: #57606a; border-top: 1px solid #e3e5e8;
+    background: #fafbfc;
+  }
+  .pager { display: flex; align-items: center; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>用户列表</h1>
+    <div class="who">
+      <span data-testid="current-user"></span>
+      <button data-testid="logout-btn" style="margin-left:8px">退出</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" data-testid="search-input" placeholder="搜索姓名或邮箱">
+    <button data-testid="sort-name">按姓名排序 ↑</button>
+  </div>
+
+  <div class="panel">
+    <table data-testid="user-table">
+      <thead>
+        <tr>
+          <th style="width:70px">ID</th>
+          <th>姓名</th>
+          <th>邮箱</th>
+          <th style="width:100px">角色</th>
+          <th style="width:100px">状态</th>
+        </tr>
+      </thead>
+      <tbody data-testid="table-body"></tbody>
+    </table>
+    <div class="footer">
+      <span data-testid="total-count"></span>
+      <div class="pager">
+        <button data-testid="prev-page">上一页</button>
+        <span data-testid="page-info"></span>
+        <button data-testid="next-page">下一页</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const token = sessionStorage.getItem('qa_token');
+  if (!token) {
+    window.location.replace('/login.html');
+  }
+
+  const $ = (testId) => document.querySelector('[data-testid="' + testId + '"]');
+  const state = { page: 1, size: 10, q: '', sort: 'name', order: 'asc', total: 0, totalPages: 1 };
+  window.__renderSeq = 0;
+
+  function render(rows) {
+    const tbody = $('table-body');
+    tbody.innerHTML = rows.length
+      ? rows.map((u) => (
+          '<tr data-testid="user-row">' +
+            '<td data-testid="cell-id">' + u.id + '</td>' +
+            '<td data-testid="cell-name">' + u.name + '</td>' +
+            '<td data-testid="cell-email">' + u.email + '</td>' +
+            '<td data-testid="cell-role">' + u.role + '</td>' +
+            '<td data-testid="cell-status">' + u.status + '</td>' +
+          '</tr>'
+        )).join('')
+      : '<tr><td colspan="5" data-testid="empty-row">没有匹配的数据</td></tr>';
+
+    $('total-count').textContent = '共 ' + state.total + ' 条';
+    $('page-info').textContent = '第 ' + state.page + ' / ' + state.totalPages + ' 页';
+    $('prev-page').disabled = state.page <= 1;
+    $('next-page').disabled = state.page >= state.totalPages;
+    $('sort-name').textContent = '按姓名排序 ' + (state.order === 'asc' ? '↑' : '↓');
+    window.__renderSeq++;
+  }
+
+  async function load() {
+    const params = new URLSearchParams({
+      page: state.page, size: state.size, sort: state.sort, order: state.order
+    });
+    if (state.q) params.set('q', state.q);
+
+    const response = await fetch('/api/users?' + params.toString(), {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+
+    if (response.status === 401) {
+      sessionStorage.clear();
+      window.location.replace('/login.html');
+      return;
+    }
+
+    const data = await response.json();
+    state.total = data.total;
+    state.totalPages = data.total_pages;
+    render(data.items);
+  }
+
+  $('current-user').textContent = sessionStorage.getItem('qa_user') || '';
+
+  $('search-input').addEventListener('input', (event) => {
+    state.q = event.target.value.trim();
+    state.page = 1;
+    load();
+  });
+
+  $('sort-name').addEventListener('click', () => {
+    state.order = state.order === 'asc' ? 'desc' : 'asc';
+    state.page = 1;
+    load();
+  });
+
+  $('next-page').addEventListener('click', () => {
+    if (state.page < state.totalPages) {
+      state.page += 1;
+      load();
+    }
+  });
+
+  $('prev-page').addEventListener('click', () => {
+    if (state.page > 1) {
+      state.page -= 1;
+      load();
+    }
+  });
+
+  $('logout-btn').addEventListener('click', () => {
+    sessionStorage.clear();
+    window.location.replace('/login.html');
+  });
+
+  load();
+</script>
+</body>
+</html>

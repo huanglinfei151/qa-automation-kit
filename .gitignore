@@ -1,0 +1,25 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ===== 测试产物（不入库，由 CI 上传为 artifact）=====
+reports/allure-results/
+reports/allure-report/
+reports/pytest-report.html
+reports/logs/
+reports/screenshots/
+reports/traces/
+
+# ===== 本地配置与密钥（绝对不要提交）=====
+.env
+config/config.local.yaml
+
+# ===== IDE / OS =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

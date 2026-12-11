@@ -1,0 +1,48 @@
+meta:
+  feature: 认证
+  endpoint: POST /api/auth/login
+  owner: QA
+  note: 驱动 tests/api/test_auth.py::TestAuth::test_login
+
+cases:
+  - id: LOGIN-001
+    title: 正确账号密码，登录成功并返回 token
+    username: qa.admin
+    password: Passw0rd!
+    expect_status: 200
+    expect_token: true
+
+  - id: LOGIN-002
+    title: 密码错误，返回 401 AUTH_FAILED
+    username: qa.admin
+    password: wrong-password
+    expect_status: 401
+    expect_code: AUTH_FAILED
+
+  - id: LOGIN-003
+    title: 用户不存在，返回 401 AUTH_FAILED（不泄露账号是否存在）
+    username: nobody
+    password: whatever
+    expect_status: 401
+    expect_code: AUTH_FAILED
+
+  - id: LOGIN-004
+    title: 用户名为空，返回 400 VALIDATION_ERROR
+    username: ""
+    password: Passw0rd!
+    expect_status: 400
+    expect_code: VALIDATION_ERROR
+
+  - id: LOGIN-005
+    title: 密码为空，返回 400 VALIDATION_ERROR
+    username: qa.admin
+    password: ""
+    expect_status: 400
+    expect_code: VALIDATION_ERROR
+
+  - id: LOGIN-006
+    title: SQL 注入尝试，不得绕过认证
+    username: "' OR '1'='1"
+    password: "' OR '1'='1"
+    expect_status: 401
+    expect_code: AUTH_FAILED

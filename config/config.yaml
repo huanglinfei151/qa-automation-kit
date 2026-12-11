@@ -1,0 +1,40 @@
+# ============================================================
+# 全站配置：环境、超时、浏览器、默认账号
+# 优先级：环境变量 > 本文件 > 代码默认值
+# 可覆盖的环境变量：
+#   QA_ENV           选择环境名（mock / staging / demo）
+#   QA_API_BASE_URL  接口地址（最高优先级）
+#   QA_UI_BASE_URL   UI 地址（最高优先级）
+#   QA_HEADLESS      是否无头模式（true/false）
+#   QA_TIMEOUT       请求超时秒数
+#   QA_BROWSER       chromium / firefox / webkit
+# ============================================================
+default_env: mock
+
+environments:
+  # 本地 Mock 服务：无需外网、无需后端，随测试自动启动
+  mock:
+    api_base_url: http://127.0.0.1:0
+    ui_base_url: http://127.0.0.1:0
+    username: qa.admin
+    password: Passw0rd!
+
+  # 演示环境：用于演示"同一套用例切到真实系统"
+  demo:
+    api_base_url: https://reqres.in
+    ui_base_url: https://www.saucedemo.com
+    username: standard_user
+    password: secret_sauce
+
+  # 客户现场/预发布环境示例（按项目复制修改）
+  staging:
+    api_base_url: https://staging.example.com
+    ui_base_url: https://staging.example.com
+    username: qa.admin
+    password: change_me
+
+# ===== 通用设置 =====
+timeout: 15            # 接口超时（秒）
+browser: chromium      # chromium / firefox / webkit
+headless: true         # CI 必须为 true
+log_level: INFO

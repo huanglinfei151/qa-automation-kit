@@ -1,0 +1,55 @@
+meta:
+  feature: 用户管理-创建
+  endpoint: POST /api/users
+  owner: QA
+  note: |
+    驱动 tests/api/test_user_create_ddt.py
+    email 填 AUTO 时，用例会自动生成唯一邮箱，保证可重复执行。
+
+cases:
+  - id: USER-001
+    title: 合法参数创建成功
+    name: 自动化用户
+    email: AUTO
+    role: tester
+    expect_status: 201
+
+  - id: USER-002
+    title: 姓名为空，返回 400 VALIDATION_ERROR
+    name: ""
+    email: AUTO
+    role: tester
+    expect_status: 400
+    expect_code: VALIDATION_ERROR
+
+  - id: USER-003
+    title: 邮箱为空，返回 400 VALIDATION_ERROR
+    name: 缺邮箱用户
+    email: ""
+    role: tester
+    expect_status: 400
+    expect_code: VALIDATION_ERROR
+
+  - id: USER-004
+    title: 邮箱格式非法，返回 400 INVALID_EMAIL
+    name: 格式错误用户
+    email: not-an-email
+    role: tester
+    expect_status: 400
+    expect_code: INVALID_EMAIL
+
+  - id: USER-005
+    title: 角色非法，返回 400 INVALID_ROLE
+    name: 角色错误用户
+    email: AUTO
+    role: superuser
+    expect_status: 400
+    expect_code: INVALID_ROLE
+
+  - id: USER-006
+    title: 邮箱已存在，返回 409 EMAIL_EXISTS
+    name: 重复邮箱用户
+    email: alice.chen@example.com
+    role: viewer
+    expect_status: 409
+    expect_code: EMAIL_EXISTS
