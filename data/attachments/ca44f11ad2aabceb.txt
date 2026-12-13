@@ -1,3 +1,0 @@
-2026-12-12 18:55:03 | INFO    | qa.fixtures  | 运行配置：env=mock api=http://127.0.0.1:0 ui=http://127.0.0.1:0 browser=chromium headless=True
-2026-12-12 18:55:03 | INFO    | qa.fixtures  | Mock 服务已启动：http://127.0.0.1:40869
-2026-12-12 18:55:03 | INFO    | qa.api       | GET    http://127.0.0.1:40869/api/health -> 200 (2 ms)

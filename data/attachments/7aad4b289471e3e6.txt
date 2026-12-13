@@ -1,4 +1,0 @@
-2026-12-12 18:55:03 | INFO    | qa.api       | POST   http://127.0.0.1:40869/api/auth/login -> 200 (1 ms)
-2026-12-12 18:55:03 | INFO    | qa.api       | 登录成功：qa.admin
-2026-12-12 18:55:03 | INFO    | qa.api       | POST   http://127.0.0.1:40869/api/users -> 201 (1 ms)
-2026-12-12 18:55:03 | INFO    | qa.api       | DELETE http://127.0.0.1:40869/api/users/26 -> 204 (1 ms)
