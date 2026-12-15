@@ -1,0 +1,4 @@
+PUT http://127.0.0.1:46765/api/users/27
+params: None
+payload: {'name': 'CRUD 用户-已更新', 'role': 'admin'}
+token: 已携带
