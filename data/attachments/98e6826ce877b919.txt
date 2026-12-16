@@ -1,3 +1,0 @@
-status: 400
-耗时: 1 ms
-body: {"code": "VALIDATION_ERROR", "message": "用户名和密码不能为空"}

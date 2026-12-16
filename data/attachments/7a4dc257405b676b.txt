@@ -1,3 +1,0 @@
-status: 201
-耗时: 1 ms
-body: {"id": 26, "name": "自动化用户", "email": "auto.42bfa763@example.com", "role": "tester", "status": "active"}
