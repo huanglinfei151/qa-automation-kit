@@ -1,3 +1,0 @@
-status: 400
-耗时: 2 ms
-body: {"code": "VALIDATION_ERROR", "message": "姓名不能为空"}

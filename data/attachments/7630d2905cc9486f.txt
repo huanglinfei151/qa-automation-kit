@@ -1,3 +1,0 @@
-status: 200
-耗时: 1 ms
-body: {"id": 27, "name": "CRUD 用户", "email": "crud.0571d5a8@example.com", "role": "tester", "status": "active"}
