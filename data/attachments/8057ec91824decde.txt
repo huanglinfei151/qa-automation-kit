@@ -1,4 +1,0 @@
-POST http://127.0.0.1:34343/api/auth/login
-params: None
-payload: {'username': 'qa.admin', 'password': 'wrong-password'}
-token: 无
