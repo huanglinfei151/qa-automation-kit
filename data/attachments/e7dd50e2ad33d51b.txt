@@ -1,0 +1,4 @@
+DELETE http://127.0.0.1:34121/api/users/26
+params: None
+payload: None
+token: 已携带

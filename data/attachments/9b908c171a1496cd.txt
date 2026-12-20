@@ -1,0 +1,3 @@
+status: 200
+耗时: 2 ms
+body: {"token": "tok-9f699142d2654ba1", "token_type": "Bearer", "expires_in": 3600, "user": {"username": "qa.admin", "role": "admin"}}
