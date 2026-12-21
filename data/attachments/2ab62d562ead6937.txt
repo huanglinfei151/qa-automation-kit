@@ -1,0 +1,4 @@
+POST http://127.0.0.1:36975/api/users
+params: None
+payload: {'name': '重复邮箱用户', 'email': 'alice.chen@example.com', 'role': 'viewer'}
+token: 已携带

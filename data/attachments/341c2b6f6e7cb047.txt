@@ -1,0 +1,4 @@
+GET http://127.0.0.1:36975/api/users/1
+params: None
+payload: None
+token: 已携带
