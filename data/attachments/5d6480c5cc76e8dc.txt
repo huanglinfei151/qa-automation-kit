@@ -1,4 +1,0 @@
-GET http://127.0.0.1:36975/api/users
-params: {'sort': 'name', 'order': 'desc'}
-payload: None
-token: 已携带

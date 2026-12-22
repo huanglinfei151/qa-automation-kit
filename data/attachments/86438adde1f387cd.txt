@@ -1,5 +1,0 @@
-2026-12-21 18:32:29 | INFO    | qa.api       | POST   http://127.0.0.1:36975/api/users -> 201 (1 ms)
-2026-12-21 18:32:29 | INFO    | qa.api       | GET    http://127.0.0.1:36975/api/users/27 -> 200 (1 ms)
-2026-12-21 18:32:29 | INFO    | qa.api       | PUT    http://127.0.0.1:36975/api/users/27 -> 200 (1 ms)
-2026-12-21 18:32:29 | INFO    | qa.api       | DELETE http://127.0.0.1:36975/api/users/27 -> 204 (1 ms)
-2026-12-21 18:32:29 | INFO    | qa.api       | GET    http://127.0.0.1:36975/api/users/27 -> 404 (1 ms)
