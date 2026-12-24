@@ -1,4 +1,0 @@
-POST http://127.0.0.1:36377/api/users
-params: None
-payload: {'name': 'CRUD 用户', 'email': 'crud.e4997078@example.com', 'role': 'tester'}
-token: 已携带

@@ -1,4 +1,0 @@
-POST http://127.0.0.1:36377/api/auth/login
-params: None
-payload: {'username': '', 'password': 'Passw0rd!'}
-token: 无
