@@ -1,4 +1,0 @@
-POST http://127.0.0.1:44831/api/users
-params: None
-payload: {'name': '缺邮箱用户', 'email': '', 'role': 'tester'}
-token: 已携带

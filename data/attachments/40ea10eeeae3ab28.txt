@@ -1,0 +1,4 @@
+POST http://127.0.0.1:37497/api/auth/login
+params: None
+payload: {'username': "' OR '1'='1", 'password': "' OR '1'='1"}
+token: 无

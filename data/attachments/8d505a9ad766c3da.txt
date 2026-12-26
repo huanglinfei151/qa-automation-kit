@@ -1,4 +1,0 @@
-DELETE http://127.0.0.1:44831/api/users/999999
-params: None
-payload: None
-token: 已携带
