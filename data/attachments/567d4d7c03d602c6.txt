@@ -1,3 +1,0 @@
-status: 400
-耗时: 1 ms
-body: {"code": "INVALID_ROLE", "message": "角色必须是 ('admin', 'tester', 'viewer') 之一"}
