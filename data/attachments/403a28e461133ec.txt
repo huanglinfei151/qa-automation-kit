@@ -1,3 +1,0 @@
-status: 200
-耗时: 2 ms
-body: {"items": [{"id": 1, "name": "Alice Chen", "email": "alice.chen@example.com", "role": "admin", "status": "active"}], "page": 1, "size": 10, "total": 1, "total_pages": 1}
