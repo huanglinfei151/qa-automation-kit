@@ -1,0 +1,1 @@
+2026-12-31 18:34:47 | INFO    | qa.api       | POST   http://127.0.0.1:34155/api/auth/login -> 200 (2 ms)
