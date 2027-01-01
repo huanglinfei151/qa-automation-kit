@@ -1,0 +1,4 @@
+2027-01-01 18:30:19 | INFO    | qa.api       | POST   http://127.0.0.1:33045/api/auth/login -> 200 (1 ms)
+2027-01-01 18:30:19 | INFO    | qa.api       | 登录成功：qa.admin
+2027-01-01 18:30:19 | INFO    | qa.api       | POST   http://127.0.0.1:33045/api/users -> 201 (1 ms)
+2027-01-01 18:30:19 | INFO    | qa.api       | DELETE http://127.0.0.1:33045/api/users/26 -> 204 (1 ms)
